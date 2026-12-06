@@ -1,0 +1,94 @@
+<mxfile host="65bd71144e">
+    <diagram id="screen-flow" name="画面遷移図">
+        <mxGraphModel dx="1709" dy="1017" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="720" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="sc01" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" value="最初のグループ画面" vertex="1">
+                    <mxGeometry height="120" width="220" x="360" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="sc02" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" value="次のグループ画面" vertex="1">
+                    <mxGeometry height="120" width="220" x="900" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="sc03" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" value="ジグソー法の説明画面" vertex="1">
+                    <mxGeometry height="120" width="220" x="630" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="toNext" edge="1" parent="1" source="sc01" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="sc02" value="「2 次のグループ」ボタン">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="toFirst" edge="1" parent="1" source="sc02" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="sc01" value="「1 最初のグループ」ボタン">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="12" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="tapMode" edge="1" parent="1" source="sc02" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="sc01" value="席のタップで「名字を入力」か「席を消す」を選ぶ">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1010" y="110"/>
+                            <mxPoint x="470" y="110"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="loopDesk" edge="1" parent="1" source="sc01" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;align=right;" target="sc01" value="机のタップ（欠席にする・名字を入れる・席を消す）">
+                    <mxGeometry relative="1" x="-0.0462" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="310" y="218"/>
+                            <mxPoint x="310" y="248"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="loopSetting1" edge="1" parent="1" source="sc01" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;align=right;" target="sc01" value="設定の欄を変える">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-60" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="310" y="272"/>
+                            <mxPoint x="310" y="302"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="loopSetting2" edge="1" parent="1" source="sc02" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;align=left;" target="sc02" value="設定の欄を変える">
+                    <mxGeometry relative="1" x="0.1077" y="20" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1170" y="248"/>
+                            <mxPoint x="1170" y="278"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="help1" edge="1" parent="1" source="sc01" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="sc03" value="「ジグソー法とは」リンク">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-70" y="-70" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="404" y="550"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="close1" edge="1" parent="1" source="sc03" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="sc01" value="「閉じる」ボタン、または Esc キー">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="536" y="610"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="help2" edge="1" parent="1" source="sc02" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="sc03" value="「ジグソー法とは」リンク">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="70" y="-70" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1076" y="550"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="close2" edge="1" parent="1" source="sc03" style="endArrow=classic;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="sc02" value="「閉じる」ボタン、または Esc キー">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="944" y="610"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
