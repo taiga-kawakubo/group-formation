@@ -1,0 +1,31 @@
+<mxfile host="drawio">
+  <diagram id="er" name="ER図">
+    <mxGraphModel dx="960" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="760" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="classroom" value="classroom" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="removedSeats" value="removedSeats" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="seatRecords" value="seatRecords" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="340" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lessonSettings" value="lessonSettings" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="440" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="displaySettings" value="displaySettings" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="440" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" value="1つの教室に、0件以上の消した席" style="html=1;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=12;endSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="classroom" target="removedSeats">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="1つの教室に、0件以上の授業中の席の記録" style="html=1;rounded=0;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=12;endSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="classroom" target="seatRecords">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
