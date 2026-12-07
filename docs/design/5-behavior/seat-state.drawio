@@ -1,0 +1,93 @@
+<mxfile host="65bd71144e">
+    <diagram id="seat-state" name="席の状態遷移図">
+        <mxGraphModel dx="756" dy="483" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="580" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="start" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="20" width="20" x="240" y="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="present" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="出席" vertex="1">
+                    <mxGeometry height="60" width="140" x="180" y="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="absent" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="欠席" vertex="1">
+                    <mxGeometry height="60" width="140" x="180" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="removed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="消した席" vertex="1">
+                    <mxGeometry height="60" width="140" x="620" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="s0" edge="1" parent="1" source="start" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="present" value="教室に席ができる&lt;br&gt;（初めて開く・列か行を増やす）">
+                    <mxGeometry relative="1" x="0.0244" y="90" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s1" edge="1" parent="1" source="present" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="absent" value="「欠席にする」で&lt;br&gt;机を押す">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="120" y="190"/>
+                            <mxPoint x="120" y="450"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s2" edge="1" parent="1" source="absent" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" target="present" value="「欠席にする」で&lt;br&gt;欠席の机を押す">
+                    <mxGeometry relative="1" x="-0.4" as="geometry"/>
+                </mxCell>
+                <mxCell id="s3" edge="1" parent="1" source="absent" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;" target="present" value="タブを閉じて&lt;br&gt;開き直す">
+                    <mxGeometry relative="1" x="0.4" as="geometry"/>
+                </mxCell>
+                <mxCell id="s4" edge="1" parent="1" source="present" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="removed" value="「席を消す」で&lt;br&gt;机を押す">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s5" edge="1" parent="1" source="absent" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="removed" value="「席を消す」で&lt;br&gt;欠席の机を押す">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="s6" edge="1" parent="1" source="removed" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.15;entryDx=0;entryDy=0;" target="present" value="「席を消す」で消した席を押す（戻す）">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="690" y="169"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="endOuter0" parent="1" style="ellipse;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="24" width="24" x="40" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="endInner0" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="12" width="12" x="46" y="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="endOuter1" parent="1" style="ellipse;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="24" width="24" x="400" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="endInner1" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="12" width="12" x="406" y="526" as="geometry"/>
+                </mxCell>
+                <mxCell id="endOuter2" parent="1" style="ellipse;html=1;fillColor=#ffffff;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="24" width="24" x="820" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="endInner2" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+                    <mxGeometry height="12" width="12" x="826" y="406" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="present" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.1;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="endOuter0" value="列か行を減らして&lt;br&gt;教室の外になる">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="194" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="absent" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="endOuter1" value="列か行を減らして&lt;br&gt;教室の外になる">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="250" y="532"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="removed" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="endOuter2" value="列か行を減らして&lt;br&gt;教室の外になる">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="832" y="320"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
