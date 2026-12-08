@@ -1,0 +1,76 @@
+<mxfile host="drawio">
+  <diagram id="structure" name="構造図">
+    <mxGraphModel dx="1120" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="740" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="browser" value="ブラウザ（JavaScript）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="700" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="server" value="サーバー（PHP）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="40" width="280" height="660" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" value="入口" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="90" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="操作" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="220" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="render" value="描画" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="220" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="保存" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="220" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="計算の呼び出し" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="480" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="状態" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="480" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="page" value="ページ" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="90" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="窓口" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="480" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" value="計算" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="620" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="entry" target="events">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="324" y="180" /><mxPoint x="160" y="180" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a2" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="entry" target="render">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="a3" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="entry" target="storage">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="600" y="115" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a4" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="entry" target="plan">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="60" y="130" /><mxPoint x="60" y="550" /><mxPoint x="620" y="550" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a5" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="events" target="state">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="160" y="505" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a6" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="render" target="state">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="a7" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="storage" target="state">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="552" y="420" /><mxPoint x="396" y="420" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="a8" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="plan" target="state">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="x1" value="@vite で読み込む" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="page" target="entry">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="940" y="70" /><mxPoint x="380" y="70" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="x2" value="POST /api/plans" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="plan" target="gateway">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="s1" value="" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="gateway" target="calc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
