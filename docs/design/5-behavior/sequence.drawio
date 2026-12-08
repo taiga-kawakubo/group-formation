@@ -1,6 +1,6 @@
 <mxfile host="drawio">
   <diagram id="sequence" name="シーケンス図">
-    <mxGraphModel dx="1120" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="700" math="0" shadow="0">
+    <mxGraphModel dx="1120" dy="570" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="570" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -17,19 +17,19 @@
           <mxGeometry x="890" y="40" width="180" height="50" as="geometry" />
         </mxCell>
         <mxCell id="line0" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="90" as="sourcePoint" /><mxPoint x="140" y="660" as="targetPoint" /></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="90" as="sourcePoint" /><mxPoint x="140" y="530" as="targetPoint" /></mxGeometry>
         </mxCell>
         <mxCell id="line1" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="90" as="sourcePoint" /><mxPoint x="420" y="660" as="targetPoint" /></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="90" as="sourcePoint" /><mxPoint x="420" y="530" as="targetPoint" /></mxGeometry>
         </mxCell>
         <mxCell id="line2" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="700" y="90" as="sourcePoint" /><mxPoint x="700" y="660" as="targetPoint" /></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><mxPoint x="700" y="90" as="sourcePoint" /><mxPoint x="700" y="530" as="targetPoint" /></mxGeometry>
         </mxCell>
         <mxCell id="line3" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="980" y="90" as="sourcePoint" /><mxPoint x="980" y="660" as="targetPoint" /></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><mxPoint x="980" y="90" as="sourcePoint" /><mxPoint x="980" y="530" as="targetPoint" /></mxGeometry>
         </mxCell>
         <mxCell id="msg1" value="設定の欄の値を変える&lt;br&gt;（列・行・人数・欠席・消す席など）" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="150" as="sourcePoint" /><mxPoint x="420" y="150" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
+          <mxGeometry relative="1" as="geometry"><mxPoint x="140" y="150" as="sourcePoint" /><mxPoint x="420" y="150" as="targetPoint" /><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
         </mxCell>
         <mxCell id="msg2" value="入力チェックを通った値を書き込む" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="215" as="sourcePoint" /><mxPoint x="700" y="215" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
@@ -37,20 +37,14 @@
         <mxCell id="msg3" value="書き込めたことを返す" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry"><mxPoint x="700" y="280" as="sourcePoint" /><mxPoint x="420" y="280" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
         </mxCell>
-        <mxCell id="msg4" value="計算に使う値と名字を読む" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="345" as="sourcePoint" /><mxPoint x="700" y="345" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
+        <mxCell id="msg4" value="教室の形・欠席・授業の設定を送り、組み替えの計算を頼む&lt;br&gt;（画面の状態から組み立てる。名字は送らない）" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="345" as="sourcePoint" /><mxPoint x="980" y="345" as="targetPoint" /><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
         </mxCell>
-        <mxCell id="msg5" value="教室・消した席・授業の設定・&lt;br&gt;授業中の席の記録を返す" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="700" y="410" as="sourcePoint" /><mxPoint x="420" y="410" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
+        <mxCell id="msg5" value="席ごとの結果・最初の班・次の班・まとめの数字を返す" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="980" y="410" as="sourcePoint" /><mxPoint x="420" y="410" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
         </mxCell>
-        <mxCell id="msg6" value="教室の形・欠席・授業の設定を送り、組み替えの計算を頼む&lt;br&gt;（名字は送らない）" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="475" as="sourcePoint" /><mxPoint x="980" y="475" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
-        </mxCell>
-        <mxCell id="msg7" value="席ごとの結果・最初の班・次の班・まとめの数字を返す" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="980" y="540" as="sourcePoint" /><mxPoint x="420" y="540" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
-        </mxCell>
-        <mxCell id="msg8" value="結果に名字を重ねて、教室図と結果のまとめを描き直す" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="605" as="sourcePoint" /><mxPoint x="140" y="605" as="targetPoint" /><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
+        <mxCell id="msg6" value="状態にある名字を結果に重ねて、&lt;br&gt;教室図と結果のまとめを描き直す" style="endArrow=classic;html=1;rounded=0;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="475" as="sourcePoint" /><mxPoint x="140" y="475" as="targetPoint" /><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
