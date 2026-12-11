@@ -1,3 +1,9 @@
+export const classroomLimits = {
+    min: 1, // 列数・行数に共通する最小値
+    max: 10, // 列数・行数に共通する最大値
+    maxSeats: 80, // 列×行の上限
+}
+
 const state = {
     classroom: {
         cols: 6,
@@ -43,8 +49,50 @@ export function setScreen(newScreen) {
     notify();
 }
 
+// 列と行がをうけとり、
+export function setClassroomSize(cols, rows) {
+    const filteredSeats = state.removedSeats.filter(function(seat) {
+        return isSeatInsideClassroom(seat, cols, rows);
+    });
+
+    const filteredRecords = state.seatRecords.filter(function (record) {
+        return isSeatInsideClassroom(record.seat, cols, rows);
+    });
+    
+    state.classroom.cols = cols;
+    state.classroom.rows = rows;
+    state.removedSeats = filteredSeats;
+    state.seatRecords = filteredRecords
+
+    notify();
+}
+
+// 使用し関数をlistenerに登録する。
+// 関連: app.js
 export function subscribe(listener) {
     listeners.push(listener);
+}
+
+// エラー内容をfieldErrors[]に登録する。
+// 関連: events.js
+export function setFieldErrors(errors) {
+    state.view.fieldErrors = errors;
+    
+    notify();
+}
+
+// seatが教室の範囲に存在するかどうかを判定する関数。
+function isSeatInsideClassroom(seat, cols, rows) {
+    const parts = seat.split('-');
+    const rowIndex = Number(parts[0]);
+    const colIndex = Number(parts[1]);
+
+    if(rowIndex < rows
+        && colIndex < cols
+    ) {
+        return true
+    }
+    return false
 }
 
 function notify() {
