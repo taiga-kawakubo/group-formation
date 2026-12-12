@@ -38,15 +38,22 @@
 
                 <p id="classroom-rows-error" class="text-sm text-red-600"></p>
             </div>
-            
+
+            <p><span id="seat-count"></span>（<span id="seat-limit"></span>）</p>
             <p id="classroom-seat-count-error" class="text-sm text-red-600"></p>
+
+            <fieldset>
+                <legend>席のタップ</legend>
+                <label><input type="radio" name="tap-mode" value="absent" checked> 欠席にする</label>
+                <label><input type="radio" name="tap-mode" value="surname" disabled> 名字を入力</label>
+                <label><input type="radio" name="tap-mode" value="remove"> 席を消す</label>
+            </fieldset>
         </div>
 
         <div class="flex-1">
             <div class="text-center">黒板（前）</div>
-            <div></div>
+            <div id="classroom" class="grid gap-2"></div>
         </div>
-
     </main>
 
 

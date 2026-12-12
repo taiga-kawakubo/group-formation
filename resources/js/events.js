@@ -1,8 +1,10 @@
-import { classroomLimits, setClassroomSize, setFieldErrors} from './state.js';
+import { classroomLimits, getState, setClassroomSize, setFieldErrors, setTapMode, removeSeat, restoreSeat } from './state.js';
 
 export function bindEvents() {
     const colsInput = document.getElementById('classroom-cols');
     const rowsInput = document.getElementById('classroom-rows');
+    const tapModeInputs = document.querySelectorAll('input[name="tap-mode"]');
+    const classroom = document.getElementById('classroom');
 
     colsInput.addEventListener('change', function () {
         const cols = colsInput.valueAsNumber;
@@ -37,6 +39,33 @@ export function bindEvents() {
             trySetClassroomSize(newCols, newRows);
         });
     }
+
+    // 席のタップの選択が変わったら、状態を変える
+    for (const input of tapModeInputs) {
+        input.addEventListener('change', function () {
+            setTapMode(input.value);
+        });
+    }
+
+    // 机は描き直すたびに作り直されるので、クリックは教室図の箱で1つだけ受け付ける
+    classroom.addEventListener('click', function (event) {
+        const desk = event.target.closest('[data-seat]');
+        if (desk === null) {
+            return; // 通路など、机以外を押したときは何もしない
+        }
+
+        const seat = desk.dataset.seat;
+        const currentState = getState();
+
+        if (currentState.view.tapMode === 'remove') {
+            if (currentState.removedSeats.includes(seat)) {
+                restoreSeat(seat);
+            } else {
+                removeSeat(seat);
+            }
+        }
+        // 'absent'（欠席にする）のときの処理は #11 で足す
+    });
 }
 
 
