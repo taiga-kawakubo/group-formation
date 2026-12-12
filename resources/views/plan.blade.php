@@ -16,13 +16,44 @@
                 <h1 id="screen-title">最初のグループ</h1>
                 <p id="screen-description">自分の番号と、次に行く班を覚えよう</p>
             </header>
+
+            <div class="classroom-cols">
+                <div class="flex">
+                    <label for="classroom-cols" >「列の数」</label>
+                    <button type="button" id="cols-decrease">「-」</button>
+                    <input id="classroom-cols" value="6" type="number" min="1" max="10" step="1" required>
+                    <button type="button" id="cols-increase">「＋」</button>
+                </div>
+
+                <p id="classroom-cols-error" class="text-sm text-red-600"></p>
+            </div>
+
+            <div class="classroom-rows">
+                <div class="flex">
+                    <label for="classroom-rows" >「行の数」</label>
+                    <button type="button" id="rows-decrease">「-」</button>
+                    <input id="classroom-rows" value="7" type="number" min="1" max="10" step="1" required>
+                    <button type="button" id="rows-increase">「＋」</button>
+                </div>
+
+                <p id="classroom-rows-error" class="text-sm text-red-600"></p>
+            </div>
+
+            <p><span id="seat-count"></span>（<span id="seat-limit"></span>）</p>
+            <p id="classroom-seat-count-error" class="text-sm text-red-600"></p>
+
+            <fieldset>
+                <legend>席のタップ</legend>
+                <label><input type="radio" name="tap-mode" value="absent" checked> 欠席にする</label>
+                <label><input type="radio" name="tap-mode" value="surname" disabled> 名字を入力</label>
+                <label><input type="radio" name="tap-mode" value="remove"> 席を消す</label>
+            </fieldset>
         </div>
 
         <div class="flex-1">
             <div class="text-center">黒板（前）</div>
-            <div></div>
+            <div id="classroom" class="grid gap-2"></div>
         </div>
-
     </main>
 
 

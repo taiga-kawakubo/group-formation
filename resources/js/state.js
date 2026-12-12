@@ -1,9 +1,15 @@
+export const classroomLimits = {
+    min: 1, // 列数・行数に共通する最小値
+    max: 10, // 列数・行数に共通する最大値
+    maxSeats: 80, // 列×行の上限
+}
+
 const state = {
     classroom: {
         cols: 6,
         rows: 7,
     },
-    removedSeats: [],
+    removedSeats: [], // 消した席のキーの一覧
 
     lessonSettings: {
         jigsaw: false, // ジグソー法を使うか
@@ -12,7 +18,7 @@ const state = {
         nextSize: 4, // 次のグループの人数
         remainder: 'extra', //余りの扱い(extra:あまりをつくる)
     },
-    seatRecords: [],
+    seatRecords: [], // 席ごとの「欠席」・「名字」の記録（{ seat: "2-3", absent: true, surname: "" }）
 
     displaySettings: {
             nameMode: 'numberOnly', //名前はつかわず番号のみ表示
@@ -20,7 +26,7 @@ const state = {
 
     view: {
         screen: 'first',
-        tapMode: 'absent', //席を押したとき、欠席にする
+        tapMode: 'absent', //席を押したとき何をするかを定める。種類(absent: 欠席にする, surname: 名字を入力する, remove: 席を消す)
         helpOpen: false, // ジグソー法の説明画面が開いているか
         fieldErrors: {} //入力欄ごとのエラーメッセージ 
     },
@@ -43,8 +49,88 @@ export function setScreen(newScreen) {
     notify();
 }
 
+// 列と行の数を変える。教室の外に出た席には、消した印も欠席・名字の記録も残さない。
+export function setClassroomSize(cols, rows) {
+    const filteredSeats = state.removedSeats.filter(function(seat) {
+        return isSeatInsideClassroom(seat, cols, rows);
+    });
+
+    const filteredRecords = state.seatRecords.filter(function (record) {
+        return isSeatInsideClassroom(record.seat, cols, rows);
+    });
+    
+    state.classroom.cols = cols;
+    state.classroom.rows = rows;
+    state.removedSeats = filteredSeats;
+    state.seatRecords = filteredRecords
+
+    notify();
+}
+
+// 席を消し、その席の記録を削除する
+// 関連: events.js
+export function removeSeat(seat) {
+    if(state.removedSeats.includes(seat)) {
+        return; // 同じ席を2回入れない（state.md）
+    }
+
+    state.removedSeats = [...state.removedSeats, seat];
+    state.seatRecords = state.seatRecords.filter(function (record) {
+        return record.seat !== seat;
+    });
+
+    notify();
+}
+
+//消した席を、表示させる状態にもどす
+// 関連: events.js
+export function restoreSeat(seat) {
+    state.removedSeats = state.removedSeats.filter(function (removedSeat){
+        return removedSeat !== seat;
+    });
+
+    notify();
+}
+
+// 席のタップ（机を押したときの操作）を変える。
+// 机を押せるのは最初のグループ画面だけなので、欠席にする以外を選んだら最初の画面に切り替える。
+// 関連: events.js
+export function setTapMode(tapMode) {
+    state.view.tapMode = tapMode;
+
+    if (tapMode === 'surname' || tapMode === 'remove') {
+        state.view.screen = 'first';
+    }
+
+    notify();
+}
+
+// 使用する関数をlistenerに登録する。
+// 関連: app.js
 export function subscribe(listener) {
     listeners.push(listener);
+}
+
+// エラー内容をfieldErrors[]に登録する。
+// 関連: events.js
+export function setFieldErrors(errors) {
+    state.view.fieldErrors = errors;
+    
+    notify();
+}
+
+// seatが教室の範囲に存在するかどうかを判定する関数。
+function isSeatInsideClassroom(seat, cols, rows) {
+    const parts = seat.split('-');
+    const rowIndex = Number(parts[0]);
+    const colIndex = Number(parts[1]);
+
+    if(rowIndex < rows
+        && colIndex < cols
+    ) {
+        return true
+    }
+    return false
 }
 
 function notify() {
