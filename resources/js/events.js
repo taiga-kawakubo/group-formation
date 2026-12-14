@@ -1,4 +1,4 @@
-import { classroomLimits, getState, setClassroomSize, setFieldErrors, setTapMode, removeSeat, restoreSeat } from './state.js';
+import { classroomLimits, getState, setClassroomSize, setFieldErrors, setTapMode, toggleRemovedSeat, absence } from './state.js';
 
 export function bindEvents() {
     const colsInput = document.getElementById('classroom-cols');
@@ -58,13 +58,11 @@ export function bindEvents() {
         const currentState = getState();
 
         if (currentState.view.tapMode === 'remove') {
-            if (currentState.removedSeats.includes(seat)) {
-                restoreSeat(seat);
-            } else {
-                removeSeat(seat);
-            }
+            toggleRemovedSeat(seat);
         }
-        // 'absent'（欠席にする）のときの処理は #11 で足す
+        if (currentState.view.tapMode === 'absent') {
+                absence(seat);
+        }
     });
 }
 

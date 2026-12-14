@@ -40,6 +40,7 @@
             </div>
 
             <p><span id="seat-count"></span>（<span id="seat-limit"></span>）</p>
+            <span id="attendance-count"></span>
             <p id="classroom-seat-count-error" class="text-sm text-red-600"></p>
 
             <fieldset>
@@ -52,6 +53,7 @@
 
         <div class="flex-1">
             <div class="text-center">黒板（前）</div>
+            <p id="seat-tap-guide" class="min-h-5 text-sm" aria-live="polite"></p>
             <div id="classroom" class="grid gap-2"></div>
         </div>
     </main>
