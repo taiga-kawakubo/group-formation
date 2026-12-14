@@ -21,7 +21,7 @@ const state = {
     seatRecords: [], // 席ごとの「欠席」・「名字」の記録（{ seat: "2-3", absent: true, surname: "" }）
 
     displaySettings: {
-            nameMode: 'numberOnly', //名前はつかわず番号のみ表示
+        nameMode: 'numberOnly', //名前はつかわず番号のみ表示
     },
 
     view: {
@@ -67,8 +67,17 @@ export function setClassroomSize(cols, rows) {
     notify();
 }
 
-// 席を消し、その席の記録を削除する
+// 席を消す。消した席なら戻す。
 // 関連: events.js
+export function toggleRemovedSeat(seat) {
+    if (state.removedSeats.includes(seat)) {
+        restoreSeat(seat);
+    } else {
+        removeSeat(seat);
+    }
+}
+
+// 席を消し、その席の記録を削除する
 export function removeSeat(seat) {
     if(state.removedSeats.includes(seat)) {
         return; // 同じ席を2回入れない（state.md）
@@ -83,7 +92,6 @@ export function removeSeat(seat) {
 }
 
 //消した席を、表示させる状態にもどす
-// 関連: events.js
 export function restoreSeat(seat) {
     state.removedSeats = state.removedSeats.filter(function (removedSeat){
         return removedSeat !== seat;
@@ -92,8 +100,39 @@ export function restoreSeat(seat) {
     notify();
 }
 
-// 席のタップ（机を押したときの操作）を変える。
-// 机を押せるのは最初のグループ画面だけなので、欠席にする以外を選んだら最初の画面に切り替える。
+// 欠席にする。欠席の席なら出席に戻す。
+// 出席で名字もない記録は残さない（state.md）。
+// 関連: events.js
+export function toggleAbsent(seat) {
+    if(state.removedSeats.includes(seat)) {
+        return;
+    }
+
+    const record = state.seatRecords.find(item => item.seat === seat);
+
+    if (record) {
+        if(record.absent === true){
+            record.absent = false;
+            if(record.surname === '') {
+                state.seatRecords = state.seatRecords.filter(
+                    item => item.seat !== seat
+                );
+            }
+        } else {
+            record.absent = true;
+        }
+    } else {
+        state.seatRecords.push({
+            seat: seat,
+            absent: true,
+            surname: '',
+        });
+    }
+
+    notify();
+}
+
+// 席をタップした際、欠席にする以外を選んだら最初の画面に切り替える。
 // 関連: events.js
 export function setTapMode(tapMode) {
     state.view.tapMode = tapMode;

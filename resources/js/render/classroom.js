@@ -7,7 +7,8 @@ export function renderClassroom() {
     const cols = currentState.classroom.cols;
     const rows = currentState.classroom.rows;
     const removedSeats = currentState.removedSeats;
-    const tapMode = currentState.view.tapMode; 
+    const seatRecords = currentState.seatRecords;
+    const tapMode = currentState.view.tapMode;
 
     const classroom = document.getElementById('classroom');
 
@@ -27,11 +28,14 @@ export function renderClassroom() {
     for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
             const seat = `${row}-${col}`;
+            const isAbsent = seatRecords.some(
+                item => item.seat === seat && item.absent === true
+            );
 
             const desk = document.createElement('button');
             desk.type = 'button';
             desk.dataset.seat = seat; // <button data-seat="2-3">
-            applyDeskLook(desk, seat, removedSeats, tapMode); // 消した席かどうかで、出す文字と枠を決める
+            applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent); // 消した席かどうかで、出す文字と枠を決める
             classroom.append(desk);
             // 通路の列を空けておくため、中身のない箱を入れる
             if (isAisleAfter(col, cols)) {
@@ -47,7 +51,7 @@ function isAisleAfter(col, cols) {
 }
 
 // 机に出す文字と枠を決める。消した席は、席を消すを選んでいる間だけ戻せることがわかるようにする。
-function applyDeskLook(desk, seat, removedSeats, tapMode) {
+function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent) {
     if(removedSeats.includes(seat)) {
         if (tapMode === 'remove') {
             desk.textContent = '＋ 戻す';
@@ -56,6 +60,12 @@ function applyDeskLook(desk, seat, removedSeats, tapMode) {
             desk.textContent = '';
             desk.className = 'h-16 border border-dashed border-gray-200 rounded';
         }
+        return;
+    }
+
+    if(isAbsent) {
+        desk.textContent = '欠';
+        desk.className = 'h-16 border border-dashed border-gray-200 text-gray-500 rounded';
         return;
     }
 
