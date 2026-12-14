@@ -40,7 +40,7 @@
             </div>
 
             <p><span id="seat-count"></span>（<span id="seat-limit"></span>）</p>
-            <span id="attendance-count"></span>
+            <p id="attendance-count"></p>
             <p id="classroom-seat-count-error" class="text-sm text-red-600"></p>
 
             <fieldset>

@@ -18,7 +18,7 @@ export function renderSettings() {
     const rowsError = document.getElementById('classroom-rows-error');
     const seatcountError = document.getElementById('classroom-seat-count-error');
     const tapModeInputs = document.querySelectorAll('input[name="tap-mode"]');
-    const attendanceTxct = document.getElementById('attendance-count');
+    const attendanceText = document.getElementById('attendance-count');
     const seatTapGuide = document.getElementById('seat-tap-guide');
 
     colsInput.value = currentState.classroom.cols;
@@ -32,7 +32,7 @@ export function renderSettings() {
     // 出席数は、席数から欠席人数を引いた数
     const absentRecords = currentState.seatRecords.filter(item => item.absent === true);
     const attendanceCount = seatCount - absentRecords.length;
-    attendanceTxct.textContent = `出席 ${attendanceCount}人`;
+    attendanceText.textContent = `出席 ${attendanceCount}人`;
 
     colsError.textContent = errors.cols ?? '';
     rowsError.textContent = errors.rows ?? '';

@@ -1,4 +1,4 @@
-import { classroomLimits, getState, setClassroomSize, setFieldErrors, setTapMode, toggleRemovedSeat, absence } from './state.js';
+import { classroomLimits, getState, setClassroomSize, setFieldErrors, setTapMode, toggleRemovedSeat, toggleAbsent } from './state.js';
 
 export function bindEvents() {
     const colsInput = document.getElementById('classroom-cols');
@@ -61,7 +61,7 @@ export function bindEvents() {
             toggleRemovedSeat(seat);
         }
         if (currentState.view.tapMode === 'absent') {
-                absence(seat);
+            toggleAbsent(seat);
         }
     });
 }

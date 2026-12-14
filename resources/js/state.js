@@ -67,13 +67,8 @@ export function setClassroomSize(cols, rows) {
     notify();
 }
 
-
-/*
-/ 席の削除処理と削除の取り消しの処理
-/ 関連: events.js
-*/
-
-// 席を削除するか、削除した席を戻すかを確認する。
+// 席を消す。消した席なら戻す。
+// 関連: events.js
 export function toggleRemovedSeat(seat) {
     if (state.removedSeats.includes(seat)) {
         restoreSeat(seat);
@@ -105,12 +100,10 @@ export function restoreSeat(seat) {
     notify();
 }
 
-
-
-/*
-/ 欠席の処理と欠席の取り消しの処理
-*/
-export function absence(seat) {
+// 欠席にする。欠席の席なら出席に戻す。
+// 出席で名字もない記録は残さない（state.md）。
+// 関連: events.js
+export function toggleAbsent(seat) {
     if(state.removedSeats.includes(seat)) {
         return;
     }

@@ -8,7 +8,8 @@ export function renderClassroom() {
     const rows = currentState.classroom.rows;
     const removedSeats = currentState.removedSeats;
     const seatRecords = currentState.seatRecords;
-    const tapMode = currentState.view.tapMode; 
+    const tapMode = currentState.view.tapMode;
+
     const classroom = document.getElementById('classroom');
 
     // 前の机が残らないように、いったん空にする
@@ -28,8 +29,9 @@ export function renderClassroom() {
         for (let col = 0; col < cols; col++) {
             const seat = `${row}-${col}`;
             const isAbsent = seatRecords.some(
-                    item => item.seat === seat && item.absent === true
-                );
+                item => item.seat === seat && item.absent === true
+            );
+
             const desk = document.createElement('button');
             desk.type = 'button';
             desk.dataset.seat = seat; // <button data-seat="2-3">
