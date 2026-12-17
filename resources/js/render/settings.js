@@ -24,6 +24,11 @@ export function renderSettings() {
     colsInput.value = currentState.classroom.cols;
     rowsInput.value = currentState.classroom.rows;
 
+    document.getElementById('first-group-size').value = currentState.lessonSettings.firstSize;
+    document.getElementById('next-group-size').value = currentState.lessonSettings.nextSize;
+    document.getElementById('first-group-size-error').textContent = errors.firstSize ?? '';
+    document.getElementById('next-group-size-error').textContent = errors.nextSize ?? '';
+
     // 席数は、列×行から消した席を引いた数
     const seatCount = currentState.classroom.cols * currentState.classroom.rows - currentState.removedSeats.length;
     seatCountText.textContent = `${seatCount}席`;

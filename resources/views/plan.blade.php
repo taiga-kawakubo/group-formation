@@ -43,6 +43,26 @@
             <p id="attendance-count"></p>
             <p id="classroom-seat-count-error" class="text-sm text-red-600"></p>
 
+            <div>
+                <div class="flex">
+                    <label for="first-group-size">最初のグループの人数</label>
+                    <button type="button" id="first-group-size-decrease" aria-label="最初のグループの人数を減らす">−</button>
+                    <input id="first-group-size" value="4" type="number" min="1" max="10" step="1" required aria-describedby="first-group-size-error">
+                    <button type="button" id="first-group-size-increase" aria-label="最初のグループの人数を増やす">＋</button>
+                </div>
+                <p id="first-group-size-error" class="text-sm text-red-600" aria-live="polite"></p>
+            </div>
+
+            <div>
+                <div class="flex">
+                    <label for="next-group-size">次のグループの人数</label>
+                    <button type="button" id="next-group-size-decrease" aria-label="次のグループの人数を減らす">−</button>
+                    <input id="next-group-size" value="4" type="number" min="1" max="10" step="1" required aria-describedby="next-group-size-error">
+                    <button type="button" id="next-group-size-increase" aria-label="次のグループの人数を増やす">＋</button>
+                </div>
+                <p id="next-group-size-error" class="text-sm text-red-600" aria-live="polite"></p>
+            </div>
+
             <fieldset>
                 <legend>席のタップ</legend>
                 <label><input type="radio" name="tap-mode" value="absent" checked> 欠席にする</label>
