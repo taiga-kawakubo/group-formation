@@ -50,6 +50,11 @@ export function setGroupSize(key, size) {
     notify();
 }
 
+export function setRemainder(remainder) {
+    state.lessonSettings.remainder = remainder;
+    notify();
+}
+
 export function setScreen(newScreen) {
     state.view.screen = newScreen;
     notify();

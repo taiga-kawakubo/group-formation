@@ -51,6 +51,7 @@
                     <button type="button" id="first-group-size-increase" aria-label="最初のグループの人数を増やす">＋</button>
                 </div>
                 <p id="first-group-size-error" class="text-sm text-red-600" aria-live="polite"></p>
+                <p id="first-group-remainder"></p>
             </div>
 
             <div>
@@ -61,7 +62,14 @@
                     <button type="button" id="next-group-size-increase" aria-label="次のグループの人数を増やす">＋</button>
                 </div>
                 <p id="next-group-size-error" class="text-sm text-red-600" aria-live="polite"></p>
+                <p id="next-group-remainder"></p>
             </div>
+
+            <fieldset>
+                <legend>余りの扱い</legend>
+                <label><input type="radio" name="remainder" value="extra" checked> 余りの班をつくる</label>
+                <label><input type="radio" name="remainder" value="merge"> 余りを作らない</label>
+            </fieldset>
 
             <fieldset>
                 <legend>席のタップ</legend>

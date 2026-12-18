@@ -1,4 +1,4 @@
-import { classroomLimits, getState, setClassroomSize, setFieldErrors, setGroupSize, setTapMode, toggleRemovedSeat, toggleAbsent } from './state.js';
+import { classroomLimits, getState, setClassroomSize, setFieldErrors, setGroupSize, setRemainder, setTapMode, toggleRemovedSeat, toggleAbsent } from './state.js';
 
 export function bindEvents() {
     const colsInput = document.getElementById('classroom-cols');
@@ -18,6 +18,12 @@ export function bindEvents() {
 
         trySetClassroomSize(cols,rows);
     });
+
+    for (const input of document.querySelectorAll('input[name="remainder"]')) {
+        input.addEventListener('change', () => {
+            setRemainder(input.value);
+        });
+    }
 
     bindGroupSizeInput('first-group-size', 'firstSize', '最初のグループの人数');
     bindGroupSizeInput('next-group-size', 'nextSize', '次のグループの人数');

@@ -1,4 +1,5 @@
 import { classroomLimits, getState } from '../state.js';
+import { calculateGroupCounts } from '../plan.js';
 
 const seatTapGuideMessages = {
     absent: 'タップで欠席にする',
@@ -39,6 +40,17 @@ export function renderSettings() {
     const attendanceCount = seatCount - absentRecords.length;
     attendanceText.textContent = `出席 ${attendanceCount}人`;
 
+    const { firstSize, nextSize, remainder } = currentState.lessonSettings;
+
+    for (const input of document.querySelectorAll('input[name="remainder"]')) {
+        input.checked = input.value === remainder;
+    }
+
+    document.getElementById('first-group-remainder').textContent =
+        describeRemainder(attendanceCount, firstSize, remainder);
+    document.getElementById('next-group-remainder').textContent =
+        describeRemainder(attendanceCount, nextSize, remainder);
+
     colsError.textContent = errors.cols ?? '';
     rowsError.textContent = errors.rows ?? '';
     seatcountError.textContent = errors.seatCount ?? '';
@@ -51,4 +63,25 @@ export function renderSettings() {
     for (const input of tapModeInputs) {
         input.checked = input.value === tapMode;
     }
+}
+
+function describeRemainder(attendanceCount, groupSize, remainderMode) {
+    if (attendanceCount === 0) {
+        return '出席が0人のため、班はありません';
+    }
+
+    const counts = calculateGroupCounts(attendanceCount, groupSize);
+    const groups = Math.floor(attendanceCount / groupSize);
+    const remaining = attendanceCount % groupSize;
+    const calculation = `${attendanceCount}人 ÷ ${groupSize}人 ＝ ${groups}班`;
+
+    if (remaining === 0) {
+        return `${calculation}（余りなし）`;
+    }
+
+    const result = groups === 0 || remainderMode === 'extra'
+        ? `${remaining}人の班を1つつくる`
+        : `余った${remaining}人を最後の班から順に1人ずつ加える`;
+
+    return `${calculation} 余り${remaining}人 → ${result}`;
 }
