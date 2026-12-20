@@ -170,6 +170,13 @@ export function setFieldErrors(errors) {
     notify();
 }
 
+// 席の配列を取得する関数。
+export function setPlanResult(result) {
+    state.plan.result = result;
+
+    notify();
+}
+
 // seatが教室の範囲に存在するかどうかを判定する関数。
 function isSeatInsideClassroom(seat, cols, rows) {
     const parts = seat.split('-');

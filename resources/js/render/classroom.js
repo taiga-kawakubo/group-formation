@@ -9,6 +9,7 @@ export function renderClassroom() {
     const removedSeats = currentState.removedSeats;
     const seatRecords = currentState.seatRecords;
     const tapMode = currentState.view.tapMode;
+    const plannedSeats = currentState.plan.result?.seats ?? [];
 
     const classroom = document.getElementById('classroom');
 
@@ -35,7 +36,8 @@ export function renderClassroom() {
             const desk = document.createElement('button');
             desk.type = 'button';
             desk.dataset.seat = seat; // <button data-seat="2-3">
-            applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent); // 消した席かどうかで、出す文字と枠を決める
+            const plannedSeat = plannedSeats.find(item => item.seat === seat);
+            applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent, plannedSeat?.number);
             classroom.append(desk);
             // 通路の列を空けておくため、中身のない箱を入れる
             if (isAisleAfter(col, cols)) {
@@ -51,7 +53,7 @@ function isAisleAfter(col, cols) {
 }
 
 // 机に出す文字と枠を決める。消した席は、席を消すを選んでいる間だけ戻せることがわかるようにする。
-function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent) {
+function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent, displayNumber) {
     if(removedSeats.includes(seat)) {
         if (tapMode === 'remove') {
             desk.textContent = '＋ 戻す';
@@ -69,6 +71,6 @@ function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent) {
         return;
     }
 
-    desk.textContent = seat; // 今は確かめやすいように席のキーを出す
+    desk.textContent = displayNumber ?? seat; // 今は確かめやすいように席のキーを出す
     desk.className = 'h-16 border rounded';
 }

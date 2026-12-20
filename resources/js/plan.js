@@ -1,4 +1,4 @@
-import { getState } from './state.js';
+import { getState, setPlanResult } from './state.js';
 
 export function calculateGroupCounts(attendanceCount, groupSize) {
     return {
@@ -128,4 +128,18 @@ function calculateFirstGroups(rows, cols, groupSize, remainderMode) {
 
     return numberedSeats;
 
+    setPlanResult({ seats: numberedSeats });
+}
+
+export function updateFirstGroupPlan() {
+    const currentState = getState()
+    const resultCols = currentState.classroom.cols;
+    const resultRows = currentState.classroom.rows;
+    const resultGroupSize = currentState.lessonSettings.firstSize;
+    const resultRemainderMode = currentState.lessonSettings.remainder;
+    const numberedSeats = calculateFirstGroups(
+        resultRows, resultCols, resultGroupSize, resultRemainderMode
+    );
+
+    setPlanResult({ seats: numberedSeats });
 }
