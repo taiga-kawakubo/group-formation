@@ -143,3 +143,36 @@ export function updateFirstGroupPlan() {
 
     setPlanResult({ seats: numberedSeats });
 }
+
+function orderSeatsForNextGroups(numberedSeats) {
+    return [...numberedSeats].sort((a, b) => {
+        const letterA = a.number.split('-')[1];
+        const letterB = b.number.split('-')[1];
+
+        if (letterA !== letterB) {
+            return letterA.localeCompare(letterB);
+        }
+
+        return a.firstGroup - b.firstGroup;
+    });
+}
+
+function buildNextGroups(orderedSeats, nextSize, remainderMode) {
+    const counts = calculateGroupCounts(orderedSeats.length, nextSize);
+    const fullGroups = counts.fullGroups;
+    const remaining = counts.remaining;
+
+    const groupSizes = remainderMode === 'merge'
+        ? merge(fullGroups, remaining, nextSize)
+        : extra(fullGroups, remaining, nextSize);
+
+    return group(orderedSeats, groupSizes);
+}
+
+// 次のグループに移動する際に、席の移動を少なくするために、先に席のセットを作成する。
+function buildSeatBlocks(attendingSeats, nextGroups) {
+    const nextGroupSizes = nextGroups.map(nextGroup => nextGroup.length);
+    const seatBlocks = group(attendingSeats, nextGroupSizes);
+
+    return seatBlocks;
+}
