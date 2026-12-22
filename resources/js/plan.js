@@ -176,3 +176,90 @@ function buildSeatBlocks(attendingSeats, nextGroups) {
 
     return seatBlocks;
 }
+// 次のグループに移動する際に残る人がどれだけいるかを確認する。
+function countStayingMembers(nextGroup, seatBlock) {
+    const stayingMembers = nextGroup.filter(member =>
+        seatBlock.includes(member.seat)
+    );
+
+    return stayingMembers.length;
+}
+
+// 移動する人を減らすため、次の班を同じ人数分の席セットに1対1で割り当てる。
+// 今の席に残れる人数が多い候補から採用し、確定した組み合わせの一覧を返す。
+function matchGroupsToSeatBlocks(nextGroups, seatBlocks) {
+    const candidates = [];
+
+    for (let groupIndex = 0; groupIndex < nextGroups.length; groupIndex++) {
+        const nextGroup = nextGroups[groupIndex];
+
+        for (let blockIndex = 0; blockIndex < seatBlocks.length; blockIndex++) {
+            const seatBlock = seatBlocks[blockIndex];
+            if (nextGroup.length === seatBlock.length) {
+                candidates.push({
+                    groupIndex,
+                    blockIndex,
+                    stayingCount: countStayingMembers(nextGroup, seatBlock),
+                });
+            }
+        }
+    }
+
+    // 移動する人を減らすため、今の席に残れる人数が多い組み合わせを優先する。
+    // 同点なら次の班の並び順を優先し、同じ班なら席セットの並び順を優先する。
+    candidates.sort((a, b) => {
+        if (a.stayingCount !== b.stayingCount) {
+            return b.stayingCount - a.stayingCount;
+        }
+        if (a.groupIndex !== b.groupIndex) {
+            return a.groupIndex - b.groupIndex;
+        }
+        return a.blockIndex - b.blockIndex;
+    });
+
+    // グループと席のセットの両方が未使用の組み合わせを確認する。
+    const matches = [];
+    const usedGroups = new Set();
+    const usedBlocks = new Set();
+
+    for (const candidate of candidates) {
+        if (usedGroups.has(candidate.groupIndex) || usedBlocks.has(candidate.blockIndex)) {
+            continue;
+        }
+
+        matches.push(candidate);
+        usedGroups.add(candidate.groupIndex);
+        usedBlocks.add(candidate.blockIndex);
+    }
+
+    return matches;
+}
+
+
+function assignGroupSeats(nextGroup, seatBlock, nextGroupNumber) {
+    // 今の席に残る人の席を、先に確保する。
+    const stayingSeatIds = new Set(
+        nextGroup
+            .filter(member => seatBlock.includes(member.seat))
+            .map(member => member.seat)
+    );
+
+    const availableSeats = seatBlock.filter(
+        seatId => !stayingSeatIds.has(seatId)
+    );
+    let availableIndex = 0;
+
+    return nextGroup.map(member => {
+        const stays = stayingSeatIds.has(member.seat);
+        const nextSeat = stays
+            ? member.seat
+            : availableSeats[availableIndex++];
+
+        return {
+            ...member,
+            nextGroup: nextGroupNumber,
+            nextSeat,
+            stays,
+        };
+    });
+}
