@@ -1,4 +1,5 @@
-import { classroomLimits, getState, setClassroomSize, setFieldErrors, setTapMode, toggleRemovedSeat, toggleAbsent } from './state.js';
+import { classroomLimits, getState, setClassroomSize, setFieldErrors, setGroupSize, setRemainder, setTapMode, toggleRemovedSeat, toggleAbsent } from './state.js';
+import { updateFirstGroupPlan } from './plan.js';
 
 export function bindEvents() {
     const colsInput = document.getElementById('classroom-cols');
@@ -18,6 +19,16 @@ export function bindEvents() {
 
         trySetClassroomSize(cols,rows);
     });
+
+    for (const input of document.querySelectorAll('input[name="remainder"]')) {
+        input.addEventListener('change', () => {
+            setRemainder(input.value);
+            updateFirstGroupPlan();
+        });
+    }
+
+    bindGroupSizeInput('first-group-size', 'firstSize', '最初のグループの人数');
+    bindGroupSizeInput('next-group-size', 'nextSize', '次のグループの人数');
 
     bindSizeButton('cols-increase', 1, 0);
     bindSizeButton('cols-decrease', -1, 0);
@@ -59,13 +70,50 @@ export function bindEvents() {
 
         if (currentState.view.tapMode === 'remove') {
             toggleRemovedSeat(seat);
+            updateFirstGroupPlan();
         }
         if (currentState.view.tapMode === 'absent') {
             toggleAbsent(seat);
+            updateFirstGroupPlan();
         }
     });
 }
 
+
+function bindGroupSizeInput(inputId, key, label) {
+    const input = document.getElementById(inputId);
+
+    function updateSize(size) {
+        if (Number.isInteger(size)
+            && size >= Number(input.min)
+            && size <= Number(input.max)
+        ) {
+            setGroupSize(key, size);
+
+            if (key === 'firstSize' || key === 'nextSize') {
+                updateFirstGroupPlan();
+            }
+
+            return;
+        }
+
+        const currentState = getState();
+        const currentErrors = currentState.view.fieldErrors;
+
+        setFieldErrors({
+            ...currentErrors,
+            [key]: label + 'は、1〜10の数で入れてください。',
+        });
+    }
+
+    input.addEventListener('change', () => updateSize(input.valueAsNumber));
+    document.getElementById(inputId + '-decrease').addEventListener('click', () => {
+        updateSize(getState().lessonSettings[key] - 1);
+    });
+    document.getElementById(inputId + '-increase').addEventListener('click', () => {
+        updateSize(getState().lessonSettings[key] + 1);
+    });
+}
 
 //列・行・席数のバリデーション。trySetClassroomSize()により判定を行う。
 function isValidDimension(value) {
@@ -94,6 +142,7 @@ function trySetClassroomSize(cols, rows) {
         const errors = {};
         setFieldErrors(errors);
         setClassroomSize(cols, rows);
+        updateFirstGroupPlan();
         return true;
     }
     const errors = {};

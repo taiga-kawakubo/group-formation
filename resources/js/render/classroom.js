@@ -1,5 +1,18 @@
 import { getState } from '../state.js';
 
+const groupColorClasses = [
+    'bg-blue-100',
+    'bg-green-100',
+    'bg-yellow-100',
+    'bg-pink-100',
+    'bg-purple-100',
+    'bg-orange-100',
+    'bg-teal-100',
+    'bg-indigo-100',
+    'bg-red-100',
+    'bg-lime-100',
+];
+
 // 教室図を描く。列や行が変わるたびに、状態を見て机を全部作り直す。
 // 関連: app.js
 export function renderClassroom() {
@@ -9,6 +22,8 @@ export function renderClassroom() {
     const removedSeats = currentState.removedSeats;
     const seatRecords = currentState.seatRecords;
     const tapMode = currentState.view.tapMode;
+    const plannedSeats = currentState.plan.result?.seats ?? [];
+    const isNextScreen = currentState.view.screen === 'next';
 
     const classroom = document.getElementById('classroom');
 
@@ -35,7 +50,12 @@ export function renderClassroom() {
             const desk = document.createElement('button');
             desk.type = 'button';
             desk.dataset.seat = seat; // <button data-seat="2-3">
-            applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent); // 消した席かどうかで、出す文字と枠を決める
+            // 最初の画面と次の画面で机と照合し、一致した人の番号を表示。
+            const plannedSeat = plannedSeats.find(item => {
+                const displaySeatId = isNextScreen ? item.nextSeat : item.seat;
+                return displaySeatId === seat;
+            });
+            applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent, plannedSeat, isNextScreen);
             classroom.append(desk);
             // 通路の列を空けておくため、中身のない箱を入れる
             if (isAisleAfter(col, cols)) {
@@ -51,7 +71,7 @@ function isAisleAfter(col, cols) {
 }
 
 // 机に出す文字と枠を決める。消した席は、席を消すを選んでいる間だけ戻せることがわかるようにする。
-function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent) {
+function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent, plannedSeat, isNextScreen) {
     if(removedSeats.includes(seat)) {
         if (tapMode === 'remove') {
             desk.textContent = '＋ 戻す';
@@ -69,6 +89,30 @@ function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent) {
         return;
     }
 
-    desk.textContent = seat; // 今は確かめやすいように席のキーを出す
+    if (!isNextScreen && plannedSeat) {
+        const groupLabel = document.createElement('span');
+        groupLabel.textContent = `${plannedSeat.firstGroup}班`;
+
+        const numberLabel = document.createElement('span');
+        numberLabel.textContent = plannedSeat.number;
+
+        const destinationLabel = document.createElement('span');
+        destinationLabel.textContent = plannedSeat.stays
+            ? 'そのまま'
+            : `→ ${plannedSeat.nextGroup}班`;
+
+        for (const label of [groupLabel, numberLabel, destinationLabel]) {
+            label.className = 'block';
+            desk.append(label);
+        }
+    } else {
+        desk.textContent = plannedSeat?.number ?? seat;
+    }
     desk.className = 'h-16 border rounded';
+
+    if (!isNextScreen && plannedSeat) {
+        desk.className = 'min-h-16 border rounded px-1 py-1 text-xs leading-tight break-words';
+        const colorIndex = (plannedSeat.firstGroup - 1) % groupColorClasses.length;
+        desk.classList.add(groupColorClasses[colorIndex]);
+    }
 }

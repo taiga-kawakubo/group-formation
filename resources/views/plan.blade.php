@@ -43,12 +43,49 @@
             <p id="attendance-count"></p>
             <p id="classroom-seat-count-error" class="text-sm text-red-600"></p>
 
+            <div>
+                <div class="flex">
+                    <label for="first-group-size">最初のグループの人数</label>
+                    <button type="button" id="first-group-size-decrease" aria-label="最初のグループの人数を減らす">−</button>
+                    <input id="first-group-size" value="4" type="number" min="1" max="10" step="1" required aria-describedby="first-group-size-error">
+                    <button type="button" id="first-group-size-increase" aria-label="最初のグループの人数を増やす">＋</button>
+                </div>
+                <p id="first-group-size-error" class="text-sm text-red-600" aria-live="polite"></p>
+                <p id="first-group-remainder"></p>
+            </div>
+
+            <div>
+                <div class="flex">
+                    <label for="next-group-size">次のグループの人数</label>
+                    <button type="button" id="next-group-size-decrease" aria-label="次のグループの人数を減らす">−</button>
+                    <input id="next-group-size" value="4" type="number" min="1" max="10" step="1" required aria-describedby="next-group-size-error">
+                    <button type="button" id="next-group-size-increase" aria-label="次のグループの人数を増やす">＋</button>
+                </div>
+                <p id="next-group-size-error" class="text-sm text-red-600" aria-live="polite"></p>
+                <p id="next-group-remainder"></p>
+            </div>
+
+            <fieldset>
+                <legend>余りの扱い</legend>
+                <label><input type="radio" name="remainder" value="extra" checked> 余りの班をつくる</label>
+                <label><input type="radio" name="remainder" value="merge"> 余りを作らない</label>
+            </fieldset>
+
             <fieldset>
                 <legend>席のタップ</legend>
                 <label><input type="radio" name="tap-mode" value="absent" checked> 欠席にする</label>
                 <label><input type="radio" name="tap-mode" value="surname" disabled> 名字を入力</label>
                 <label><input type="radio" name="tap-mode" value="remove"> 席を消す</label>
             </fieldset>
+
+            <section aria-labelledby="summary-heading">
+                <h2 id="summary-heading">結果のまとめ</h2>
+                <p>最初：<span id="summary-first-groups"></span></p>
+                <p>次：<span id="summary-next-groups"></span></p>
+                <p>移動する人数 <span id="summary-moving"></span>人</p>
+                <p>そのまま残る人数 <span id="summary-staying"></span>人</p>
+                <p>前と同じ班の人と重なる組の数 <span id="summary-same-pairs"></span>組</p>
+            </section>
         </div>
 
         <div class="flex-1">

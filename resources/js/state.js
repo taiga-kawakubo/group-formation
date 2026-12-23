@@ -44,6 +44,17 @@ export function getState() {
     return state;
 }
 
+export function setGroupSize(key, size) {
+    state.lessonSettings[key] = size;
+    delete state.view.fieldErrors[key];
+    notify();
+}
+
+export function setRemainder(remainder) {
+    state.lessonSettings.remainder = remainder;
+    notify();
+}
+
 export function setScreen(newScreen) {
     state.view.screen = newScreen;
     notify();
@@ -153,8 +164,16 @@ export function subscribe(listener) {
 // エラー内容をfieldErrors[]に登録する。
 // 関連: events.js
 export function setFieldErrors(errors) {
-    state.view.fieldErrors = errors;
+    const { firstSize, nextSize } = state.view.fieldErrors;
+    state.view.fieldErrors = { firstSize, nextSize, ...errors };
     
+    notify();
+}
+
+// 席の配列を取得する関数。
+export function setPlanResult(result) {
+    state.plan.result = result;
+
     notify();
 }
 
