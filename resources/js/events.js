@@ -90,7 +90,7 @@ function bindGroupSizeInput(inputId, key, label) {
         ) {
             setGroupSize(key, size);
 
-            if (key === 'firstSize') {
+            if (key === 'firstSize' || key === 'nextSize') {
                 updateFirstGroupPlan();
             }
 

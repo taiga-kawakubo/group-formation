@@ -1,5 +1,26 @@
 import { getState, setPlanResult } from './state.js';
 
+// 最初の班と次の班を計算し、描画に使う結果を保存する。
+export function updateFirstGroupPlan() {
+    const currentState = getState();
+    const resultCols = currentState.classroom.cols;
+    const resultRows = currentState.classroom.rows;
+    const resultGroupSize = currentState.lessonSettings.firstSize;
+    const resultRemainderMode = currentState.lessonSettings.remainder;
+    const { numberedSeats, firstGroups } = calculateFirstGroups(
+        resultRows, resultCols, resultGroupSize, resultRemainderMode
+    );
+    const nextSize = currentState.lessonSettings.nextSize;
+    const orderedSeats = orderSeatsForNextGroups(numberedSeats);
+    const nextGroups = buildNextGroups(orderedSeats, nextSize, resultRemainderMode);
+    const attendingSeats = buildSeatOrder(resultRows, resultCols);
+    const seatBlocks = buildSeatBlocks(attendingSeats, nextGroups);
+    const matches = matchGroupsToSeatBlocks(nextGroups, seatBlocks);
+    const nextPlanResult = calculateNextGroups(matches, nextGroups, seatBlocks);
+
+    setPlanResult({ ...nextPlanResult, firstGroups });
+}
+
 export function calculateGroupCounts(attendanceCount, groupSize) {
     return {
         fullGroups: Math.floor(attendanceCount / groupSize),
@@ -22,7 +43,7 @@ function extra(fullGroups, remaining, groupSize) {
     return groupSizes;
 }
 
-//　余った人を最後の班から前へ1人ずつ加える。
+// 余った人を最後の班から前へ1人ずつ加える。
 function merge(fullGroups, remaining, groupSize) {
     if (fullGroups === 0) {
         return remaining > 0 ? [remaining] : [];
@@ -43,7 +64,7 @@ function merge(fullGroups, remaining, groupSize) {
     return groupSizes;
 }
 
-// 欠席・削除済みの席を除いて、グループを作成する。
+// 席を2列ずつ蛇行順に並べ、削除済みと欠席の席を除く。
 function buildSeatOrder(rows, cols) {
     const currentState = getState();
     const removedSeats = currentState.removedSeats;
@@ -63,11 +84,9 @@ function buildSeatOrder(rows, cols) {
             }
         }
     }
-    // 削除済みの席に含まれていない
     const remainingSeats = seats.filter(
-            seatId => !removedSeats.includes(seatId)
-        );
-    // 欠席の席に含まれていないか
+        seatId => !removedSeats.includes(seatId)
+    );
     const attendingSeats = remainingSeats.filter(seatId => {
         const isAbsent = seatRecords.some(record =>
             record.seat === seatId && record.absent === true
@@ -75,12 +94,12 @@ function buildSeatOrder(rows, cols) {
 
         return !isAbsent;
     });
-    
+
     return attendingSeats;
 }
 
 function group(attendingSeats, groupSizes) {
-    const groups = []; 
+    const groups = [];
     let offset = 0;
 
     for(const size of groupSizes) {
@@ -107,6 +126,7 @@ function assignSeatNumbers(groups) {
                 seat: seatId,
                 firstGroup: groupNumber,
                 number: `${groupNumber}-${letter}`,
+                theme: null,
             });
         }
     }
@@ -126,24 +146,18 @@ function calculateFirstGroups(rows, cols, groupSize, remainderMode) {
     const groups = group(attendingSeats, groupSizes);
     const numberedSeats = assignSeatNumbers(groups);
 
-    return numberedSeats;
+    const firstGroups = groupSizes.map((size, index) => {
+    return {
+            number: index + 1,
+            size: size,
+            theme: null,
+        };
+    });
 
-    setPlanResult({ seats: numberedSeats });
+    return { numberedSeats, firstGroups };
 }
 
-export function updateFirstGroupPlan() {
-    const currentState = getState()
-    const resultCols = currentState.classroom.cols;
-    const resultRows = currentState.classroom.rows;
-    const resultGroupSize = currentState.lessonSettings.firstSize;
-    const resultRemainderMode = currentState.lessonSettings.remainder;
-    const numberedSeats = calculateFirstGroups(
-        resultRows, resultCols, resultGroupSize, resultRemainderMode
-    );
-
-    setPlanResult({ seats: numberedSeats });
-}
-
+// 同じ記号を集め、同じ記号の中では最初の班番号順に並べる。
 function orderSeatsForNextGroups(numberedSeats) {
     return [...numberedSeats].sort((a, b) => {
         const letterA = a.number.split('-')[1];
@@ -169,14 +183,15 @@ function buildNextGroups(orderedSeats, nextSize, remainderMode) {
     return group(orderedSeats, groupSizes);
 }
 
-// 次のグループに移動する際に、席の移動を少なくするために、先に席のセットを作成する。
+// 教室順の席を、次の班ごとの人数で区切る。
 function buildSeatBlocks(attendingSeats, nextGroups) {
     const nextGroupSizes = nextGroups.map(nextGroup => nextGroup.length);
     const seatBlocks = group(attendingSeats, nextGroupSizes);
 
     return seatBlocks;
 }
-// 次のグループに移動する際に残る人がどれだけいるかを確認する。
+
+// この席セットに割り当てた場合、今の席に残れる人数を数える。
 function countStayingMembers(nextGroup, seatBlock) {
     const stayingMembers = nextGroup.filter(member =>
         seatBlock.includes(member.seat)
@@ -217,7 +232,7 @@ function matchGroupsToSeatBlocks(nextGroups, seatBlocks) {
         return a.blockIndex - b.blockIndex;
     });
 
-    // グループと席のセットの両方が未使用の組み合わせを確認する。
+    // まだ割り当てていない班と席セットの組み合わせだけ採用する。
     const matches = [];
     const usedGroups = new Set();
     const usedBlocks = new Set();
@@ -262,4 +277,65 @@ function assignGroupSeats(nextGroup, seatBlock, nextGroupNumber) {
             stays,
         };
     });
+}
+
+// 1班の中で、最初も同じ班だった2人組を数える。
+function countSamePairs(assignedMembers) {
+    let pairCount = 0;
+
+    // 2人目は1人目の次から選び、同じ組を逆順で数えない。
+    for (let firstIndex = 0; firstIndex < assignedMembers.length; firstIndex++) {
+        const firstMember = assignedMembers[firstIndex];
+        for (let secondIndex = firstIndex + 1; secondIndex < assignedMembers.length; secondIndex++) {
+            const secondMember = assignedMembers[secondIndex];
+            firstMember.firstGroup === secondMember.firstGroup;
+
+            if (firstMember.firstGroup === secondMember.firstGroup) {
+                pairCount += 1;
+            }
+        }
+    }
+    return pairCount;
+}
+
+// 決まった組み合わせから、各人の移動先・班情報・全体の集計を作る。
+function calculateNextGroups(matches, nextGroups, seatBlocks) {
+    const seats = [];
+    const nextGroupResults = [];
+    let samePairs = 0;
+
+    for (const match of matches) {
+        const nextGroup = nextGroups[match.groupIndex];
+        const seatBlock = seatBlocks[match.blockIndex];
+        const nextGroupNumber = match.blockIndex + 1;
+
+        const assignedMembers = assignGroupSeats(
+            nextGroup,
+            seatBlock,
+            nextGroupNumber
+        );
+        samePairs += countSamePairs(assignedMembers);
+
+        for (const member of assignedMembers) {
+            seats.push(member);
+        }
+
+        // ジグソー法オフではテーマの判定は対象外。
+        nextGroupResults.push({
+            number: nextGroupNumber,
+            size: assignedMembers.length,
+            themesComplete: null,
+            themeOverlap: null,
+        });
+    }
+
+    nextGroupResults.sort((a, b) => a.number - b.number);
+
+    // 席の移動人数と現在の席に残る人数を集計
+    const attendees = seats.length;
+    const staying = seats.filter(member => member.stays === true).length;
+    const moving = attendees - staying;
+    const summary = { attendees, staying, moving, samePairs, completeGroups: null };
+
+    return { seats, nextGroups: nextGroupResults, summary };
 }

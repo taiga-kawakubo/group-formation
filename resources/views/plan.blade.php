@@ -77,6 +77,15 @@
                 <label><input type="radio" name="tap-mode" value="surname" disabled> 名字を入力</label>
                 <label><input type="radio" name="tap-mode" value="remove"> 席を消す</label>
             </fieldset>
+
+            <section aria-labelledby="summary-heading">
+                <h2 id="summary-heading">結果のまとめ</h2>
+                <p>最初：<span id="summary-first-groups"></span></p>
+                <p>次：<span id="summary-next-groups"></span></p>
+                <p>移動する人数 <span id="summary-moving"></span>人</p>
+                <p>そのまま残る人数 <span id="summary-staying"></span>人</p>
+                <p>前と同じ班の人と重なる組の数 <span id="summary-same-pairs"></span>組</p>
+            </section>
         </div>
 
         <div class="flex-1">
