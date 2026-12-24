@@ -84,7 +84,18 @@ function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent, plannedSeat,
     }
 
     if(isAbsent) {
+        if (isNextScreen) {
+            const absentLabel = document.createElement('span');
+            absentLabel.textContent = '欠';
+            absentLabel.className = 'block';
+
+            const emptyLabel = document.createElement('span');
+            emptyLabel.textContent = '空き';
+            emptyLabel.className = 'block';
+            desk.append(absentLabel, emptyLabel);
+    } else {
         desk.textContent = '欠';
+    }
         desk.className = 'h-16 border border-dashed border-gray-200 text-gray-500 rounded';
         return;
     }
@@ -105,14 +116,31 @@ function applyDeskLook(desk, seat, removedSeats, tapMode, isAbsent, plannedSeat,
             label.className = 'block';
             desk.append(label);
         }
+    } else if (isNextScreen && plannedSeat) {
+        const groupLabel = document.createElement('span');
+        groupLabel.textContent = `${plannedSeat.nextGroup}班`;
+
+        const numberLabel = document.createElement('span');
+        numberLabel.textContent = plannedSeat.number;
+
+        const destinationLabel = document.createElement('span');
+        destinationLabel.textContent = plannedSeat.stays
+            ? 'そのまま'
+            : '';
+
+        for (const label of [groupLabel, numberLabel, destinationLabel]) {
+            label.className = 'block';
+            desk.append(label);
+        }
     } else {
         desk.textContent = plannedSeat?.number ?? seat;
     }
     desk.className = 'h-16 border rounded';
 
-    if (!isNextScreen && plannedSeat) {
+    if (plannedSeat) {
         desk.className = 'min-h-16 border rounded px-1 py-1 text-xs leading-tight break-words';
-        const colorIndex = (plannedSeat.firstGroup - 1) % groupColorClasses.length;
+        const groupNumber = isNextScreen ? plannedSeat.nextGroup : plannedSeat.firstGroup;
+        const colorIndex = (groupNumber - 1) % groupColorClasses.length;
         desk.classList.add(groupColorClasses[colorIndex]);
     }
 }

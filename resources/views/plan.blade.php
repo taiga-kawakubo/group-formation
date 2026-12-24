@@ -15,6 +15,10 @@
                 <p id="screen-number">画面 1 / 2</p>
                 <h1 id="screen-title">最初のグループ</h1>
                 <p id="screen-description">自分の番号と、次に行く班を覚えよう</p>
+                <div class="flex gap-2">
+                    <button type="button" id="screen-first-button" aria-pressed="true">1 最初のグループ</button>
+                    <button type="button" id="screen-next-button" aria-pressed="false">2 次のグループ</button>
+                </div>
             </header>
 
             <div class="classroom-cols">

@@ -57,7 +57,10 @@ export function renderSettings() {
 
     const { screen, tapMode } = currentState.view;
     // 次のグループ画面でも案内欄の高さを保つ。
-    seatTapGuide.textContent = screen === 'first' ? seatTapGuideMessages[tapMode] ?? '' : '';
+    seatTapGuide.textContent =
+        screen === 'first'
+        ? (seatTapGuideMessages[tapMode] ?? '' )
+        : '';
 
     // 席のタップは、状態の tapMode と同じ値の選択肢を選んだ状態にする
     for (const input of tapModeInputs) {
