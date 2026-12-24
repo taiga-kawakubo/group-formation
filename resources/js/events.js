@@ -1,7 +1,13 @@
-import { classroomLimits, getState, setClassroomSize, setFieldErrors, setGroupSize, setRemainder, setTapMode, toggleRemovedSeat, toggleAbsent } from './state.js';
+import { classroomLimits, getState, setClassroomSize, setFieldErrors, setGroupSize, setRemainder, setScreen, setTapMode, toggleRemovedSeat, toggleAbsent } from './state.js';
 import { updateFirstGroupPlan } from './plan.js';
 
 export function bindEvents() {
+    const firstScreenButton = document.getElementById('screen-first-button');
+    const nextScreenButton = document.getElementById('screen-next-button');
+
+    firstScreenButton.addEventListener('click', () => setScreen('first'));
+    nextScreenButton.addEventListener('click', () => setScreen('next'));
+
     const colsInput = document.getElementById('classroom-cols');
     const rowsInput = document.getElementById('classroom-rows');
     const tapModeInputs = document.querySelectorAll('input[name="tap-mode"]');
@@ -60,6 +66,10 @@ export function bindEvents() {
 
     // 机は描き直すたびに作り直されるので、クリックは教室図の箱で1つだけ受け付ける
     classroom.addEventListener('click', function (event) {
+        if (getState().view.screen === 'next') {
+            return;
+        }
+
         const desk = event.target.closest('[data-seat]');
         if (desk === null) {
             return; // 通路など、机以外を押したときは何もしない
